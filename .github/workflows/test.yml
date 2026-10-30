@@ -388,9 +388,11 @@ jobs:
           persist-credentials: false
       - run: rustup install ${RUSTUP_TOOLCHAIN} --profile minimal --target ${RUST_TARGET}
       - run: |
-          curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSION }}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux.tar.xz | tar xJf - -C ${{ runner.tool_cache }}
-          echo "${{ runner.tool_cache }}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux" >> $GITHUB_PATH
+          curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSION }}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux.tar.xz | tar xJf - -C ${TOOL_CACHE}
+          echo "${TOOL_CACHE}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux" >> $GITHUB_PATH
           echo "${{ matrix.runner_var }}=wasmtime run ${{ matrix.wasmtime_flags }} --" >> $GITHUB_ENV
+        env:
+          TOOL_CACHE: ${{ runner.tool_cache }}
       - run: cargo test --target ${RUST_TARGET} --all -- --nocapture
 
   miri-test:
