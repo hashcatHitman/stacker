@@ -398,10 +398,11 @@ jobs:
       - run: |
           curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${WASMTIME_VERSION}/wasmtime-${WASMTIME_VERSION}-x86_64-linux.tar.xz | tar xJf - -C ${TOOL_CACHE}
           echo "${TOOL_CACHE}/wasmtime-${WASMTIME_VERSION}-x86_64-linux" >> $GITHUB_PATH
-          echo "${{ matrix.runner_var }}=wasmtime run ${WASMTIME_FLAGS} --" >> $GITHUB_ENV
+          echo "${RUNNER_VAR}=wasmtime run ${WASMTIME_FLAGS} --" >> $GITHUB_ENV
         env:
           TOOL_CACHE: ${{ runner.tool_cache }}
           WASMTIME_FLAGS: ${{ matrix.wasmtime_flags }}
+          RUNNER_VAR: ${{ matrix.runner_var }}
       - run: cargo test --target ${RUST_TARGET} --all -- --nocapture
 
   miri-test:
